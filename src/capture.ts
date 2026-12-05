@@ -1,3 +1,5 @@
+import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 
 import { chromium, errors } from 'playwright';
@@ -62,7 +64,7 @@ export async function launchCapturer({
       error.message.includes("Executable doesn't exist")
     ) {
       throw new Error(
-        "Chromium is not installed. Run 'npx playwright install chromium' and try again.",
+        `Chromium is not installed. Run '${chromiumInstallCommand()}' and try again.`,
         { cause: error },
       );
     }
@@ -74,6 +76,15 @@ export async function launchCapturer({
       captureWithRetry(browser, shot, options, limits),
     close: () => browser.close(),
   };
+}
+
+// Each Playwright version needs its own Chromium build, so the command runs the
+// Playwright that ui-compare depends on, not whichever one npx would fetch.
+function chromiumInstallCommand(): string {
+  const playwright = dirname(
+    createRequire(import.meta.url).resolve('playwright/package.json'),
+  );
+  return `node "${join(playwright, 'cli.js')}" install chromium`;
 }
 
 async function captureWithRetry(
