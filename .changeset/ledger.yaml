@@ -4,3 +4,7 @@ ui-compare@0.1.0:
     - calm-panes-glow
     - named-targets-speak
     - quiet-ducks-tease
+ui-compare@0.1.1:
+  dir: ""
+  intents:
+    - own-playwright-installs
