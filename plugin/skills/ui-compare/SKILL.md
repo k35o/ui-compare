@@ -8,6 +8,8 @@ license: MIT
 
 `ui-compare before` screenshots pages and Storybook stories and prints a run id. `ui-compare after <id>` screenshots the same targets again, compares them with the Before shots, and writes a self-contained `report.html` for the user (or, in Claude Code with the ui-compare plugin, shows the report in a pane) plus `summary.json` (per shot, with the changed areas in `regions`) for you. Before must be captured **before you edit anything**: once the code has changed, the old rendering cannot be captured anymore.
 
+Run it as `ui-compare`. If that command is not found and the project lists `ui-compare` in its devDependencies, run it through the project's package manager, such as `pnpm exec ui-compare`. Otherwise it is not installed: tell the user instead of fetching it with `npx` or `pnpm dlx`.
+
 ## Workflow
 
 ### 1. Decide what to capture, then capture Before
@@ -17,9 +19,9 @@ Pick the pages and stories your change will touch, plus the ones that share the 
 The tool never starts servers. Start the dev server or `storybook dev` yourself if it is not running, then:
 
 ```bash
-npx ui-compare before "Home=http://localhost:5173/" "Settings page=http://localhost:5173/settings"
-npx ui-compare before --storybook http://localhost:6006 --story "Button=src/components/Button.stories.tsx" --story "Card=card--default"
-npx ui-compare before "Landing page=./dist/index.html"
+ui-compare before "Home=http://localhost:5173/" "Settings page=http://localhost:5173/settings"
+ui-compare before --storybook http://localhost:6006 --story "Button=src/components/Button.stories.tsx" --story "Card=card--default"
+ui-compare before "Landing page=./dist/index.html"
 ```
 
 - Name every URL and file target and every `--story` pattern as `name=target`. The user reads these names in the report and the pane instead of URLs, so write them in the user's language, the way the user would call the page or component: `"料金ページ=http://localhost:5173/pricing"` for a user who writes in Japanese, `"Pricing page=http://localhost:5173/pricing"` for one who writes in English. Give each name to one thing only.
@@ -49,7 +51,7 @@ A target you did not name is listed under its page title, under its path when it
 ### 3. Capture After and compare
 
 ```bash
-npx ui-compare after <id>
+ui-compare after <id>
 ```
 
 Run it after every round of edits, always with the **same id**: each run compares against the original Before, so the report shows the whole change of the task, not just the last step. Do not run `before` again in the middle of a task.
@@ -91,7 +93,7 @@ Each change in the pane has a **Not intended** button. It drafts a message into 
 
 - Never use `git stash` or a checkout to recreate the Before state; the stash is shared across worktrees. If you forgot `before`, tell the user instead of faking a baseline.
 - `.ui-compare/` contains its own `.gitignore`; do not commit it and do not delete other runs.
-- Chromium must be installed for Playwright. If the tool says it is missing, run `npx playwright install chromium`.
+- Chromium must be installed for the Playwright that ui-compare depends on. If the tool says it is missing, give the user the install command it prints instead of installing it yourself.
 - Pages that need a login are not supported; they are reported as redirects.
 - An error such as `Failed to load .../node_modules/.vite/deps/...(HTTP 504)` right after you added a dependency means Vite was re-optimizing its dependencies. Run the same command again.
 - Storybook stories honour `parameters.vrt` (`skip`, `delay`, `mask`, `remove`), the same keys storybook-addon-vrt uses.

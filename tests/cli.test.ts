@@ -143,8 +143,18 @@ function storybook(path: string, stories: Story[]): string {
 }
 
 function uiCompare(...args: string[]): Promise<CliResult> {
+  return uiCompareWithEnv({}, ...args);
+}
+
+function uiCompareWithEnv(
+  env: NodeJS.ProcessEnv,
+  ...args: string[]
+): Promise<CliResult> {
   return new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, [CLI, ...args], { cwd });
+    const child = spawn(process.execPath, [CLI, ...args], {
+      cwd,
+      env: { ...process.env, ...env },
+    });
     let stdout = '';
     let stderr = '';
     child.stdout.setEncoding('utf8').on('data', (chunk: string) => {
@@ -323,6 +333,22 @@ describe('before', () => {
         `Next: make the change, then run: ui-compare after ${id}`,
       ),
     });
+  });
+
+  test('a missing Chromium makes before exit 1 with the command that installs it for the Playwright ui-compare uses', async () => {
+    await writeFile(join(cwd, 'page.html'), html('<p>page</p>'));
+
+    const result = await uiCompareWithEnv(
+      { PLAYWRIGHT_BROWSERS_PATH: join(cwd, 'no-browsers') },
+      'before',
+      './page.html',
+    );
+
+    const message =
+      /^Error: Chromium is not installed\. Run 'node "(.+\/node_modules\/playwright\/cli\.js)" install chromium' and try again\.$/m;
+    expect(result.code).toBe(1);
+    expect(result.stderr).toMatch(message);
+    expect(existsSync(message.exec(result.stderr)?.[1] ?? '')).toBe(true);
   });
 
   test('the stories of a component share a line, and skipped stories share one per reason', async () => {
