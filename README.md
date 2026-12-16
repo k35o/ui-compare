@@ -136,14 +136,14 @@ The page is in Japanese when the browser language is Japanese, and in English ot
 
 ### The Claude Code pane
 
-With the plugin installed, Claude Code Desktop shows the report in a pane beside the conversation instead of writing `report.html`:
+With the plugin installed, Claude Code Desktop also shows the report in a pane beside the conversation:
 
 - Whenever an `after` run finishes, a line above the prompt says what changed, with **Open** and **Dismiss**. **Open**, or `/ui-compare-pane`, shows the result in the pane, however narrow the window. The pane never opens by itself: Claude Code cannot always draw it then, for example while the sidebar is closed.
 - It holds what the report holds, top to bottom. Each changed area is cropped with Before above After. **View full page** shows the After page with the changed areas outlined; point at it to see Before.
 - **Not intended** on a change adds a note about that change to your prompt, with its name, its full URL or component title, and its image paths. Add your own words and send it to have the agent fix it.
 - The pane follows Claude Code's `language` setting: Japanese when it is Japanese, English otherwise.
 
-While the desktop app is attached to the session, `ui-compare after` prints `Report:  shown in the ui-compare pane in Claude Code` and writes no `report.html`, even if you closed the pane; `/ui-compare-pane` shows the latest run again. In the terminal and every other agent, the report is written as usual.
+While the desktop app is attached to the session, `ui-compare after` adds `(also shown in the ui-compare pane in Claude Code)` to the `Report:` line, even if you closed the pane; `/ui-compare-pane` shows the latest run again. `report.html` is written either way, so it can still be attached to a pull request.
 
 ## How shots are taken
 

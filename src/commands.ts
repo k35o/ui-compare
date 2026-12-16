@@ -66,7 +66,7 @@ export async function runAfter({
   dir: string;
   summary: Summary;
   review: Review;
-  report: 'file' | 'pane';
+  shownInPane: boolean;
 }> {
   const { dir, run } = await readRun(cwd, id);
   const pairs = shotsWithBefore(run);
@@ -89,9 +89,8 @@ export async function runAfter({
   const images = await readImages(dir, shots);
   const review = buildReview(summary, images, screensOf(run.shots, run.before));
   await writeReviewFile(dir, review, images, summary);
-  if (await isPaneAlive(cwd)) return { dir, summary, review, report: 'pane' };
   await writeReport(dir, renderReport(review, images));
-  return { dir, summary, review, report: 'file' };
+  return { dir, summary, review, shownInPane: await isPaneAlive(cwd) };
 }
 
 export function shotsWithBefore(
