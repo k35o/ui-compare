@@ -1075,7 +1075,7 @@ describe('the Claude Code pane', () => {
     return id;
   }
 
-  test('while the pane keeps pane-alive fresh, after writes review.json but no report.html and points to the pane', async () => {
+  test('while the pane keeps pane-alive fresh, after writes review.json and report.html and points to both', async () => {
     const id = await changedRun('/pane');
     await writeFile(paneAlive(), '');
     const touching = setInterval(() => {
@@ -1093,11 +1093,11 @@ describe('the Claude Code pane', () => {
         `Compared run ${id}: 1 screen changed, 0 errors`,
         `  changed    /pane`,
         `    400x300: 1 area at x=10 y=20 30x40  .ui-compare/${id}/diff/${key}.png`,
-        'Report:  shown in the ui-compare pane in Claude Code',
+        `Report:  .ui-compare/${id}/report.html (also shown in the ui-compare pane in Claude Code)`,
         `Summary: .ui-compare/${id}/summary.json`,
       ),
     });
-    expect(existsSync(join(cwd, `.ui-compare/${id}/report.html`))).toBe(false);
+    expect(existsSync(join(cwd, `.ui-compare/${id}/report.html`))).toBe(true);
     const review = await readJson<ReviewFile>(id, 'review.json');
     expect({
       id: review.id,

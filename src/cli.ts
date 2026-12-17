@@ -55,8 +55,8 @@ async function beforeCommand(
 
 async function afterCommand(id: string): Promise<number> {
   const cwd = process.cwd();
-  const { dir, summary, review, report } = await runAfter({ id, cwd });
-  print(formatAfter(summary, review, report, relative(cwd, dir)));
+  const { dir, summary, review, shownInPane } = await runAfter({ id, cwd });
+  print(formatAfter(summary, review, shownInPane, relative(cwd, dir)));
   return summary.counts.error > 0 ? 1 : 0;
 }
 
@@ -109,7 +109,7 @@ function formatBefore(run: RunFile): string[] {
 function formatAfter(
   summary: Summary,
   review: Review,
-  report: 'file' | 'pane',
+  shownInPane: boolean,
   dir: string,
 ): string[] {
   const results = new Map(
@@ -131,9 +131,7 @@ function formatAfter(
     ),
     ...review.unchanged.flatMap((entry) => row('unchanged', entry)),
     ...review.skipped.flatMap((entry) => row('skipped', entry, entry.reason)),
-    report === 'pane'
-      ? 'Report:  shown in the ui-compare pane in Claude Code'
-      : `Report:  ${join(dir, REPORT_FILE)}`,
+    `Report:  ${join(dir, REPORT_FILE)}${shownInPane ? ' (also shown in the ui-compare pane in Claude Code)' : ''}`,
     `Summary: ${join(dir, SUMMARY_FILE)}`,
   ];
 }

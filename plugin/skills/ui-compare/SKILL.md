@@ -6,7 +6,7 @@ license: MIT
 
 # ui-compare
 
-`ui-compare before` screenshots pages and Storybook stories and prints a run id. `ui-compare after <id>` screenshots the same targets again, compares them with the Before shots, and writes a self-contained `report.html` for the user (or, in Claude Code with the ui-compare plugin, shows the report in a pane) plus `summary.json` (per shot, with the changed areas in `regions`) for you. Before must be captured **before you edit anything**: once the code has changed, the old rendering cannot be captured anymore.
+`ui-compare before` screenshots pages and Storybook stories and prints a run id. `ui-compare after <id>` screenshots the same targets again, compares them with the Before shots, and writes a self-contained `report.html` for the user (in Claude Code with the ui-compare plugin, it also shows the report in a pane) plus `summary.json` (per shot, with the changed areas in `regions`) for you. Before must be captured **before you edit anything**: once the code has changed, the old rendering cannot be captured anymore.
 
 Run it as `ui-compare`. If that command is not found and the project lists `ui-compare` in its devDependencies, run it through the project's package manager, such as `pnpm exec ui-compare`. Otherwise it is not installed: tell the user instead of fetching it with `npx` or `pnpm dlx`.
 
@@ -76,7 +76,7 @@ Compared run 3k9x2a: 1 screen changed, 0 errors
 
 Say what changed, what did not, and anything unexpected, and point the user to the report:
 
-- If the output says `Report:  shown in the ui-compare pane in Claude Code`, the report is in the ui-compare pane beside the conversation in Claude Code, and no `report.html` was written. Tell the user to look at the pane instead of giving a path; `/ui-compare-pane` opens the pane if it is not open.
+- If the `Report:` line ends with `(also shown in the ui-compare pane in Claude Code)`, the report is also in the ui-compare pane beside the conversation in Claude Code. Tell the user to look at the pane instead of giving a path; `/ui-compare-pane` opens the pane if it is not open.
 - Otherwise, give the user the path of `.ui-compare/<id>/report.html`.
 
 The report is one page per run, written for the user in the names you gave at `before`: a headline that names what changed (or what could not be captured), a sentence that counts the rest, then what could not be captured, then a card per changed page or component with each changed spot cropped from Before and After side by side, headed by where it was seen (widths, dark mode, stories), then one line each for what changed only where it changes on every load, what is unchanged and what was left out. It follows the browser language (Japanese or English) and is a single file with its images embedded, so it can be opened directly or attached. The pane shows the same content.
