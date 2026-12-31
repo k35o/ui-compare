@@ -1,5 +1,13 @@
 # ui-compare
 
+## 0.1.1
+
+### Patch Changes
+
+- When Chromium is missing, the error names the command that installs it for the Playwright that ui-compare depends on, such as `node ".../node_modules/playwright/cli.js" install chromium`, instead of `npx playwright install chromium`, which can fetch another Playwright whose Chromium build does not match.
+
+- While the Claude Code pane is showing a run, `ui-compare after` still writes `report.html`, so the report can be attached to a pull request from Claude Code Desktop too. The `Report:` line gives its path and adds `(also shown in the ui-compare pane in Claude Code)`.
+
 ## 0.1.0
 
 ### Minor Changes
